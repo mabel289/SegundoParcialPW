@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Ubicación - SmartPark</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-parking me-2"></i>SmartPark
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/dashboard}">
+                        <i class="fas fa-home me-1"></i> Inicio
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" th:href="@{/acomodador}">
+                        <i class="fas fa-car me-1"></i> Acomodador
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/logout}">
+                        <i class="fas fa-sign-out-alt me-1"></i> Cerrar Sesión
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header" style="background-color: #FFD700; color: #000;">
+            <h4>Actualizar Ubicación de Vehículo</h4>
+        </div>
+        <div class="card-body">
+            <!-- Mensajes de éxito/error -->
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${success}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            
+            <div class="mb-4">
+                <h5>Información del Vehículo</h5>
+                <p><strong>Placa:</strong> <span th:text="${registro.placa}"></span></p>
+                <p><strong>Tipo:</strong> <span th:text="${registro.tipoVehiculo.nombre}"></span></p>
+                <p><strong>Hora de Entrada:</strong> <span th:text="${registro.horaEntrada}"></span></p>
+                <p><strong>Ubicación Actual:</strong> <span th:text="${registro.ubicacion}"></span></p>
+            </div>
+
+            <form th:action="@{/acomodador/actualizar-ubicacion}" method="post">
+                <input type="hidden" name="id" th:value="${registro.id}">
+
+                <div class="mb-3">
+                    <label for="ubicacion" class="form-label">Nueva Ubicación</label>
+                    <input type="text" class="form-control" id="ubicacion" name="ubicacion" 
+                           th:value="${registro.ubicacion}" 
+                           pattern="[A-Za-z]-\d{1,3}"
+                           title="Formato: Letra seguida de guión y 1-3 dígitos (ejemplo: A-1, B-23, C-456)"
+                           required>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a th:href="@{/acomodador}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

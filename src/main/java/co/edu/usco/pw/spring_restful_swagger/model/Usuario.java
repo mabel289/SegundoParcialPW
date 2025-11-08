@@ -1,30 +1,33 @@
 package co.edu.usco.pw.spring_restful_swagger.model;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "usuarios")
 @Data
-@Schema(description = "Entidad que repersenta un usuario en el sistema.")
 public class Usuario {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Schema(description = "ID único del usuario (llave primaria)", example = "1", required = true)
-	private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	@Schema(description = "Nombre del usuario", example = "Juan Pérez", required = true)
-	@Column(nullable = false)
-	private String nombre;
+    @Column(nullable = false, unique = true)
+    private String username;
 
-	@Schema(description = "Correo electrónico del usuario", example = "juan.perez@example.com", required = true)
-	@Column(nullable = false)
-	private String email;
+    @Column(nullable = false)
+    private String password;
+
+    @Column(nullable = false)
+    private String nombre;
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "usuarios_roles",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "rol_id")
+    )
+    private Set<Rol> roles = new HashSet<>();
 }

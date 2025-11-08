@@ -9,5 +9,4 @@ public class SpringRestfulSwaggerApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(SpringRestfulSwaggerApplication.class, args);
 	}
-
 }
